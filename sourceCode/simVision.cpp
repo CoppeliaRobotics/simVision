@@ -3116,11 +3116,11 @@ void LUA_COORDINATESFROMWORKIMG_CALLBACK(SScriptCallBack* p)
         {
             if (imgData->buff1Img==nullptr)
                 returnRgb=false;
-            C7Vector sensorTr;
+            CPose sensorTr;
             simGetObjectPosition(handle,-1,sensorTr.X.data);
             double q[4];
             simGetObjectQuaternion(handle,-1,q);
-            sensorTr.Q=C4Vector(q[3],q[0],q[1],q[2]); // CoppeliaSim quaternion, internally: w x y z, at interfaces: x y z w
+            sensorTr.Q=CQuaternion(q[3],q[0],q[1],q[2]); // CoppeliaSim quaternion, internally: w x y z, at interfaces: x y z w
             int sizeX=imgData->resolution[0];
             int sizeY=imgData->resolution[1];
 
@@ -3437,11 +3437,11 @@ void LUA_VELODYNEDATAFROMWORKIMG_CALLBACK(SScriptCallBack* p)
         {
             if (imgData->buff1Img==nullptr)
                 returnRgb=false;
-            C7Vector sensorTr;
+            CPose sensorTr;
             simGetObjectPosition(handle,-1,sensorTr.X.data);
             double q[4];
             simGetObjectQuaternion(handle,-1,q);
-            sensorTr.Q=C4Vector(q[3],q[0],q[1],q[2]); // CoppeliaSim quaternion, internally: w x y z, at interfaces: x y z w
+            sensorTr.Q=CQuaternion(q[3],q[0],q[1],q[2]); // CoppeliaSim quaternion, internally: w x y z, at interfaces: x y z w
 
             int sizeX=imgData->resolution[0];
             int sizeY=imgData->resolution[1];
